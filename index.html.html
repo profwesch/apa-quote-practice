@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>APA Practice Lab</title><style>
+body{font-family:Arial;margin:0;background:#f4f2f8}header{background:#5e2d91;color:#fff;padding:20px;text-align:center}
+main{max-width:900px;margin:auto;padding:20px}.card{background:#fff;padding:18px;margin:16px 0;border-radius:10px}
+textarea{width:100%;height:110px}button{padding:10px 16px;background:#5e2d91;color:#fff;border:none;border-radius:6px}.good{color:green}.bad{color:#b00020}
+</style></head><body><header><h1>APA In-Text Citation Practice Lab</h1></header><main>
+<div class="card"><h2>Remember</h2><ol><li>State your idea.</li><li>Introduce your expert.</li><li>Present the quotation.</li><li>Add the APA citation.</li><li>Explain what the evidence demonstrates.</li></ol>
+<p><b>Preferred:</b> According to Lopez (2024), "..." (p. 12).</p>
+<p><b>Always:</b> Place the period after the citation.</p></div>
+<div class="card">
+<label>Quotation sentence</label><textarea id=q></textarea>
+<label>Explanation</label><textarea id=a></textarea><br><br>
+<button onclick="check()">Check My Work</button>
+<div id=r></div></div>
+<script>
+function check(){
+let q=document.getElementById('q').value,a=document.getElementById('a').value,f=[];
+if(/^["“]/.test(q.trim()))f.push("<p class=bad>❌ Don't begin with the quotation. Introduce the author first whenever possible.</p>");
+else f.push("<p class=good>✓ Nice introduction before the quotation.</p>");
+if(/According to|explains|argues|states|reports/i.test(q))f.push("<p class=good>✓ Introductory phrase detected.</p>");
+else f.push("<p class=bad>❌ Add a signal phrase introducing the expert.</p>");
+if(/\(.*(19|20)\d\d.*(p\.|para\.).*\)/i.test(q))f.push("<p class=good>✓ APA citation appears complete.</p>");
+else f.push("<p class=bad>❌ Check your year and page/paragraph number.</p>");
+if(/\)\.\s*$/.test(q.trim()))f.push("<p class=good>✓ Final period placement is correct.</p>");
+else f.push("<p class=bad>❌ Move the period after the closing parenthesis.</p>");
+if(/\b(i|me|my|mine|we|our|us)\b/i.test(a))f.push("<p class=bad>❌ Avoid first person in academic analysis.</p>");
+else f.push("<p class=good>✓ Academic voice detected.</p>");
+if(/this proves my point|this supports my argument|i think|i believe/i.test(a))f.push("<p class=bad>❌ Don't write 'This proves my point.' Explain HOW the evidence supports your claim.</p>");
+document.getElementById('r').innerHTML="<h3>Feedback</h3>"+f.join("");
+}
+</script></main></body></html>
