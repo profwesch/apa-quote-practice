@@ -1,30 +1,258 @@
-<!doctype html><html><head><meta charset="utf-8"><title>APA Practice Lab</title><style>
-body{font-family:Arial;margin:0;background:#f4f2f8}header{background:#5e2d91;color:#fff;padding:20px;text-align:center}
-main{max-width:900px;margin:auto;padding:20px}.card{background:#fff;padding:18px;margin:16px 0;border-radius:10px}
-textarea{width:100%;height:110px}button{padding:10px 16px;background:#5e2d91;color:#fff;border:none;border-radius:6px}.good{color:green}.bad{color:#b00020}
-</style></head><body><header><h1>APA In-Text Citation Practice Lab</h1></header><main>
-<div class="card"><h2>Remember</h2><ol><li>State your idea.</li><li>Introduce your expert.</li><li>Present the quotation.</li><li>Add the APA citation.</li><li>Explain what the evidence demonstrates.</li></ol>
-<p><b>Preferred:</b> According to Lopez (2024), "..." (p. 12).</p>
-<p><b>Always:</b> Place the period after the citation.</p></div>
-<div class="card">
-<label>Quotation sentence</label><textarea id=q></textarea>
-<label>Explanation</label><textarea id=a></textarea><br><br>
-<button onclick="check()">Check My Work</button>
-<div id=r></div></div>
-<script>
-function check(){
-let q=document.getElementById('q').value,a=document.getElementById('a').value,f=[];
-if(/^["“]/.test(q.trim()))f.push("<p class=bad>❌ Don't begin with the quotation. Introduce the author first whenever possible.</p>");
-else f.push("<p class=good>✓ Nice introduction before the quotation.</p>");
-if(/According to|explains|argues|states|reports/i.test(q))f.push("<p class=good>✓ Introductory phrase detected.</p>");
-else f.push("<p class=bad>❌ Add a signal phrase introducing the expert.</p>");
-if(/\(.*(19|20)\d\d.*(p\.|para\.).*\)/i.test(q))f.push("<p class=good>✓ APA citation appears complete.</p>");
-else f.push("<p class=bad>❌ Check your year and page/paragraph number.</p>");
-if(/\)\.\s*$/.test(q.trim()))f.push("<p class=good>✓ Final period placement is correct.</p>");
-else f.push("<p class=bad>❌ Move the period after the closing parenthesis.</p>");
-if(/\b(i|me|my|mine|we|our|us)\b/i.test(a))f.push("<p class=bad>❌ Avoid first person in academic analysis.</p>");
-else f.push("<p class=good>✓ Academic voice detected.</p>");
-if(/this proves my point|this supports my argument|i think|i believe/i.test(a))f.push("<p class=bad>❌ Don't write 'This proves my point.' Explain HOW the evidence supports your claim.</p>");
-document.getElementById('r').innerHTML="<h3>Feedback</h3>"+f.join("");
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APA In-Text Citation Practice Lab</title>
+<style>
+:root{
+  --purple:#5e2d91;
+  --purple2:#7a4db0;
+  --gold:#f4c542;
+  --green:#2e7d32;
+  --red:#b3261e;
+  --ink:#25222a;
+  --soft:#f7f2fc;
 }
-</script></main></body></html>
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f2f8;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;padding:32px 20px;text-align:center;border-bottom:7px solid var(--gold)}
+header h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3rem)}
+main{max-width:980px;margin:24px auto;padding:0 16px 40px}
+.card{background:#fff;padding:24px;margin:18px 0;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+h2{color:var(--purple);margin-top:0}
+h3{color:#4d2b72}
+.step{border-left:6px solid var(--purple);background:var(--soft);padding:16px;margin:16px 0;border-radius:8px}
+.good{border-left:6px solid var(--green);background:#edf8ef;padding:14px;border-radius:8px;margin:12px 0}
+.bad{border-left:6px solid var(--red);background:#fff0ef;padding:14px;border-radius:8px;margin:12px 0}
+.rule{background:#fff8d6;border:2px solid var(--gold);padding:14px;border-radius:10px;font-weight:700}
+textarea,input,select{width:100%;padding:12px;border:2px solid #d3c8dd;border-radius:8px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+button{background:var(--purple);color:#fff;border:none;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer;margin-top:10px}
+button:hover{filter:brightness(1.08)}
+.feedback{margin-top:16px;padding:16px;border-radius:10px;background:#f7f7f7;border:1px solid #ddd}
+.pass{color:var(--green);font-weight:700}
+.fail{color:var(--red);font-weight:700}
+.warn{color:#8b5a00;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.progress{height:14px;background:#e6deed;border-radius:20px;overflow:hidden;margin:12px 0 20px}
+.progress span{display:block;height:100%;width:0;background:var(--purple);transition:.3s}
+.small{font-size:.93rem;color:#5b5560}
+</style>
+</head>
+<body>
+<header>
+  <h1>APA In-Text Citation Practice Lab</h1>
+  <p>Learn how to introduce, quote, cite, and explain evidence correctly.</p>
+</header>
+
+<main>
+<div class="card">
+  <h2>Directions</h2>
+  <p>Complete each section in order. Read the examples carefully before moving to the practice activity.</p>
+  <ol>
+    <li>Learn how to introduce a quotation.</li>
+    <li>Learn how the citation changes when the author is introduced.</li>
+    <li>Check the placement of the final period.</li>
+    <li>Practice explaining the evidence in academic voice.</li>
+    <li>Paste two quotations from your own paper and revise them using the feedback.</li>
+  </ol>
+  <div class="progress"><span id="progressBar"></span></div>
+</div>
+
+<div class="card">
+  <h2>Step 1: Introduce the Quotation</h2>
+  <p>Do not drop a quotation into your paragraph without preparing the reader. Introduce the source before presenting the borrowed words.</p>
+
+  <div class="bad">
+    <strong>Dropped quotation:</strong><br>
+    Social media affects teenagers. “Teenagers who spend more than three hours online each day face increased mental health risks” (Jones, 2024, p. 18).
+  </div>
+
+  <p>This sentence gives the reader no information about who Jones is or why the source should be trusted.</p>
+
+  <div class="good">
+    <strong>Preferred:</strong><br>
+    According to adolescent psychologist Sarah Jones (2024), “teenagers who spend more than three hours online each day face increased mental health risks” (p. 18).
+  </div>
+
+  <p>The second version is stronger because it introduces the author and establishes credibility before presenting the quotation.</p>
+
+  <div class="step">
+    <strong>Useful introductory phrases:</strong>
+    <ul>
+      <li>According to...</li>
+      <li>[Author] (year) explains that...</li>
+      <li>[Author] (year) argues that...</li>
+      <li>[Author] (year) reports that...</li>
+      <li>[Author] (year) found that...</li>
+    </ul>
+  </div>
+
+  <button onclick="completeStep(1)">I understand Step 1</button>
+</div>
+
+<div class="card">
+  <h2>Step 2: Notice How the Citation Changes</h2>
+  <div class="grid">
+    <div class="step">
+      <h3>Author Not Introduced</h3>
+      <p>“Regular exercise improves memory and concentration” (Lopez, 2024, p. 42).</p>
+      <p class="small">The citation must include the author, year, and page number.</p>
+    </div>
+    <div class="step">
+      <h3>Author Introduced — Preferred</h3>
+      <p>Lopez (2024) explained that “regular exercise improves memory and concentration” (p. 42).</p>
+      <p class="small">Because the author and year already appear in the sentence, only the page number follows the quotation.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    When the author is introduced in the sentence, do not repeat the author’s name in the parenthetical citation.
+  </div>
+
+  <button onclick="completeStep(2)">I understand Step 2</button>
+</div>
+
+<div class="card">
+  <h2>Step 3: Place the Period After the Citation</h2>
+  <div class="bad">
+    <strong>Incorrect:</strong><br>
+    Lopez (2024) explained that “regular exercise improves memory and concentration.” (p. 42)
+  </div>
+
+  <div class="good">
+    <strong>Correct:</strong><br>
+    Lopez (2024) explained that “regular exercise improves memory and concentration” (p. 42).
+  </div>
+
+  <div class="rule">
+    The citation is part of the sentence. The final period belongs after the closing parenthesis.
+  </div>
+
+  <button onclick="completeStep(3)">I understand Step 3</button>
+</div>
+
+<div class="card">
+  <h2>Step 4: Explain the Evidence</h2>
+  <p>After the quotation, explain what the evidence demonstrates, why it matters, and how it connects to your claim.</p>
+
+  <div class="bad">
+    <strong>Weak:</strong><br>
+    I think this proves my point.
+  </div>
+
+  <p>This explanation does not work because it uses first person and does not explain how or why the evidence supports the claim.</p>
+
+  <div class="good">
+    <strong>Stronger:</strong><br>
+    This finding demonstrates that excessive social media use can place adolescents at greater risk for emotional difficulties. The evidence strengthens the argument that families and schools should encourage healthier limits on daily screen time.
+  </div>
+
+  <div class="step">
+    <strong>Your explanation should answer:</strong>
+    <ol>
+      <li>What does the evidence demonstrate?</li>
+      <li>Why is this important?</li>
+      <li>How does it support the paragraph’s claim?</li>
+    </ol>
+  </div>
+
+  <button onclick="completeStep(4)">I understand Step 4</button>
+</div>
+
+<div class="card">
+  <h2>Step 5: Practice With Your Own Work</h2>
+  <p>Paste one complete quotation sentence and the explanation that follows it. Then click <strong>Check My Work</strong>. Revise and check again until the feedback improves.</p>
+
+  <label><strong>Quotation sentence</strong></label>
+  <textarea id="quote" placeholder='Example: According to Lopez (2024), “...” (p. 42).'></textarea>
+
+  <label><strong>Explanation after the quotation</strong></label>
+  <textarea id="analysis" placeholder="Explain what the evidence demonstrates, why it matters, and how it supports your claim."></textarea>
+
+  <button onclick="check()">Check My Work</button>
+  <div id="results" class="feedback">Your feedback will appear here.</div>
+</div>
+
+<script>
+const completed = new Set();
+function completeStep(n){
+  completed.add(n);
+  document.getElementById('progressBar').style.width = (completed.size * 20) + '%';
+}
+
+function check(){
+  const q=document.getElementById('quote').value.trim();
+  const a=document.getElementById('analysis').value.trim();
+  const f=[];
+
+  if(!q){
+    document.getElementById('results').innerHTML="<p class='fail'>Paste your complete quotation sentence first.</p>";
+    return;
+  }
+
+  if(/^["“]/.test(q)){
+    f.push("<p class='fail'>❌ Your sentence begins with the quotation. Introduce the author first whenever possible.</p>");
+  }else{
+    f.push("<p class='pass'>✓ Your sentence begins with your own words.</p>");
+  }
+
+  if(/According to|explains|argues|states|reports|found|notes|observes|writes/i.test(q)){
+    f.push("<p class='pass'>✓ An introductory phrase appears to be present.</p>");
+  }else{
+    f.push("<p class='fail'>❌ Add an introductory phrase that identifies the author before the quotation.</p>");
+  }
+
+  if(/\b(19|20)\d{2}\b/.test(q)){
+    f.push("<p class='pass'>✓ A publication year appears in the sentence or citation.</p>");
+  }else{
+    f.push("<p class='fail'>❌ Add the source's publication year.</p>");
+  }
+
+  if(/\((?:p\.|pp\.|para\.|paras\.)\s*\d+/i.test(q) || /\([^)]*(?:p\.|pp\.|para\.|paras\.)\s*\d+/i.test(q)){
+    f.push("<p class='pass'>✓ A page or paragraph number appears to be included.</p>");
+  }else{
+    f.push("<p class='fail'>❌ Add a page number, such as (p. 18), or a paragraph number when no page is available.</p>");
+  }
+
+  if(/\)\.\s*$/.test(q)){
+    f.push("<p class='pass'>✓ Excellent: the final period appears after the citation.</p>");
+  }else if(/["”]\.\s*\(/.test(q)){
+    f.push("<p class='fail'>❌ The period appears before the citation. Move it after the closing parenthesis.</p>");
+  }else{
+    f.push("<p class='fail'>❌ Check the final punctuation. The sentence should end like this: (p. 18).</p>");
+  }
+
+  if(!a){
+    f.push("<p class='fail'>❌ Add an explanation after the quotation.</p>");
+  }else{
+    if(/\b(i|me|my|mine|we|our|ours|us)\b/i.test(a)){
+      f.push("<p class='fail'>❌ First-person language detected. Focus on what the evidence demonstrates instead of what you think.</p>");
+    }else{
+      f.push("<p class='pass'>✓ No obvious first-person language was detected.</p>");
+    }
+
+    if(/this proves my point|this supports my argument|i think|i believe|in my opinion/i.test(a)){
+      f.push("<p class='fail'>❌ Avoid statements such as “This proves my point.” Explain how and why the evidence supports the claim.</p>");
+    }else{
+      f.push("<p class='pass'>✓ No common weak-analysis phrase was detected.</p>");
+    }
+
+    const words=a.split(/\s+/).filter(Boolean).length;
+    if(words<20){
+      f.push("<p class='warn'>△ Your explanation is brief. Aim for at least two developed sentences.</p>");
+    }else{
+      f.push("<p class='pass'>✓ Your explanation has a reasonable amount of development.</p>");
+    }
+  }
+
+  document.getElementById('results').innerHTML="<h3>Feedback</h3>"+f.join("");
+  completed.add(5);
+  document.getElementById('progressBar').style.width = "100%";
+}
+</script>
+</main>
+</body>
+</html>
